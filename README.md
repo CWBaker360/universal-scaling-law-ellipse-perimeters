@@ -1,13 +1,13 @@
 # A Universal Scaling Law for Ellipse Perimeters
 
-**Author:** Wayne Baker  
+**Author:** C. Wayne Baker  
 **Original date:** February 2026  
-**v1.2 release:** September 29, 2026  
+**v1.4 manuscript revision:** November 25, 2026  
 **Status:** Revised preprint / source and reproducibility archive
 
 This repository contains the rigorous revised paper:
 
-> **A Universal Scaling Law for Ellipse Perimeters**
+> **Exact Chord Factorization and Universal Asymptotics for Inscribed Ellipse Polygons**
 
 ## Read the paper
 
@@ -103,6 +103,20 @@ For \(b/a\ll1\), \(\rho_*\sim b/a\), so resolving the exponential quadrature
 remainder requires \(N\) of order \(a/b\), up to a
 tolerance-dependent logarithmic factor.
 
+## Finite-N error enclosures (v1.4)
+
+With \(\lambda=(a-b)/(a+b)=e^{-2\rho_*}\) and \(m=N/\gcd(N,2)\), Section 8 of
+the paper gives two-sided bounds on \(M_N-P\) for every \(N\ge2\) and every
+\(0<b<a\), and proves the sharp law conjectured in v1.3:
+
+\[
+|M_N-P|\sim 2\sqrt{\pi ab}\,m^{-3/2}\lambda^m,
+\]
+
+with \(M_N>P\) for even \(N\) and \(M_N<P\) for odd \(N\). The bounds also
+give a computable odd subdivision count for a target relative accuracy.
+Validation scripts are in `scripts/e6/` and outputs in `output/e6/`.
+
 ## Numerical verification
 
 Run from the repository root:
@@ -147,11 +161,13 @@ for arbitrary curves, parameterizations, or meshes.
 │   └── README.md
 ├── scripts/
 │   ├── verify_ellipse_scaling_law.py
+│   ├── e6/            (v1.4 validation scripts)
 │   ├── LICENSE
 │   └── README.md
 ├── output/
 │   ├── ellipse_scaling_verification.csv
 │   ├── ellipse_scaling_summary.txt
+│   ├── e6/            (v1.4 validation outputs)
 │   └── README.md
 └── docs/
     ├── abstract.md

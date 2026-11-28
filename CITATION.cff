@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use or discuss this work, please cite it using the metadata below."
-title: "A Universal Scaling Law for Ellipse Perimeters"
+title: "Exact Chord Factorization and Universal Asymptotics for Inscribed Ellipse Polygons"
 type: article
 authors:
   - family-names: Baker
-    given-names: Wayne
-date-released: 2026-10-24
-version: v1.3
+    given-names: C. Wayne
+date-released: 2026-11-25
+version: v1.4
 repository-code: "https://github.com/CWBaker360/universal-scaling-law-ellipse-perimeters"
 url: "https://github.com/CWBaker360/universal-scaling-law-ellipse-perimeters"
 abstract: >-
@@ -14,7 +14,9 @@ abstract: >-
   the polygonal perimeter factors exactly into a universal sinc term and a
   periodic midpoint quadrature. Analytic periodic quadrature makes the latter
   exponentially accurate, yielding universal algebraic relative-error
-  coefficients and a fourth-order tripling correction.
+  coefficients and a fourth-order tripling correction. Version 1.4 adds
+  two-sided finite-N error enclosures, proves the sharp midpoint asymptotic
+  conjectured in v1.3, and gives a computable subdivision count.
 keywords:
   - ellipse perimeter
   - polygonal approximation
@@ -22,7 +24,8 @@ keywords:
   - Richardson extrapolation
   - N-series
   - periodic trapezoidal rule
-  - conjectural Darboux asymptotics
+  - sharp aliasing asymptotics
+  - Laplace coefficients
   - asymptotic analysis
   - constructive geometry
 license: CC-BY-4.0

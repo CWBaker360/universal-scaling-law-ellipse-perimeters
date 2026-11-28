@@ -33,13 +33,14 @@
 for Inscribed Ellipse Polygons}
 \author{C. Wayne Baker\\
 Independent researcher}
-\date{GitHub revision v1.3 --- October 24, 2026}
+\date{GitHub revision v1.4 --- November 25, 2026\\
+\small (supersedes v1.3 of October 24, 2026)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For the ellipse \(q(\theta)=(a\cos\theta,b\sin\theta)\), \(a\ge b>0\), let \(P_N\) be the perimeter of the equal-parameter inscribed \(N\)-gon and let \(M_N\) be the composite midpoint approximation to the exact perimeter integral formed from the speed \(v(\theta)=(a^2\sin^2\theta+b^2\cos^2\theta)^{1/2}\). We prove the exact factorization \(P_N=\sinc(\pi/N)M_N\). For \(0<b<a\), the nearest complex zeros of the squared speed occur at imaginary distance \(\rho_*=\operatorname{artanh}(b/a)\), and Fourier aliasing gives \(M_N-P=O(e^{-\rho N})\) for every \(0<\rho<\rho_*\). It follows that, for every fixed \(r\ge1\), \((P-P_N)/P=\sum_{k=1}^{r}(-1)^{k+1}\pi^{2k}/((2k+1)!N^{2k})+O(N^{-2r-2})+O(e^{-\rho N})\). Thus all algebraic coefficients in the relative polygonal perimeter error are independent of the ellipse axes; shape enters through the exponentially small midpoint remainder and the distance to the nearest complex singularity. Dividing the polygon perimeter by the sinc factor exactly removes the full algebraic chord error, leaving only exponentially convergent midpoint quadrature. Since the speed is also $\pi$-periodic, odd numbers of vertices have a doubled exponential aliasing rate. Classical scale-three Richardson cancellation is retained for comparison with geometric N-series constructions.
+For the ellipse \(q(\theta)=(a\cos\theta,b\sin\theta)\), \(a\ge b>0\), let \(P_N\) be the perimeter of the equal-parameter inscribed \(N\)-gon and let \(M_N\) be the composite midpoint approximation to the exact perimeter integral formed from the speed \(v(\theta)=(a^2\sin^2\theta+b^2\cos^2\theta)^{1/2}\). We prove the exact factorization \(P_N=\sinc(\pi/N)M_N\). For \(0<b<a\), the nearest complex zeros of the squared speed occur at imaginary distance \(\rho_*=\operatorname{artanh}(b/a)\), and Fourier aliasing gives \(M_N-P=O(e^{-\rho N})\) for every \(0<\rho<\rho_*\). It follows that, for every fixed \(r\ge1\), \((P-P_N)/P=\sum_{k=1}^{r}(-1)^{k+1}\pi^{2k}/((2k+1)!N^{2k})+O(N^{-2r-2})+O(e^{-\rho N})\). Thus all algebraic coefficients in the relative polygonal perimeter error are independent of the ellipse axes; shape enters through the exponentially small midpoint remainder and the distance to the nearest complex singularity. Dividing the polygon perimeter by the sinc factor exactly removes the full algebraic chord error, leaving only exponentially convergent midpoint quadrature. Since the speed is also $\pi$-periodic, odd numbers of vertices have a doubled exponential aliasing rate. Classical scale-three Richardson cancellation is retained for comparison with geometric N-series constructions. Revision v1.4 adds explicit finite-\(N\) error control. Writing \(\lambda=(a-b)/(a+b)=e^{-2\rho_*}\) and \(m=N/\gcd(N,2)\), the Fourier coefficients of the speed are classical Laplace-type coefficients; an Euler-integral representation and Jensen's inequality give two-sided bounds for them at every index, and a polylogarithmic alias-tail estimate gives two-sided enclosures of \(M_N-P\) valid for every \(N\ge2\) and every \(0<b<a\). As a consequence, the sharp leading laws conjectured in v1.3, \(|M_N-P|\sim2\sqrt{\pi ab}\,m^{-3/2}\lambda^m\) with \(M_N>P\) for even \(N\) and \(M_N<P\) for odd \(N\), are proved. The enclosures also give a computable sufficient and a necessary odd subdivision count for a prescribed relative accuracy; high-precision tests indicate that the sufficient count is usually the minimum.
 \end{abstract}
 
 \noindent\textit{Keywords:} ellipse perimeter; inscribed polygon; midpoint quadrature; periodic quadrature; Fourier aliasing; asymptotic error expansion.
@@ -91,6 +92,22 @@ classical.  The purpose here is to isolate the exact geometric
 factorization \eqref{eq:central}, derive its consequences, and exhibit
 the resulting universal algebraic coefficients.  Historical priority
 for the bare factorization \eqref{eq:central} is not asserted here.
+
+Revision v1.4 adds Section~\ref{sec:enclosures}. Its ingredients are
+classical: the Fourier coefficients of the ellipse speed are, up to
+normalization, the coefficients in the expansion of
+\((a^2+b^2-2ab\cos\theta)^{1/2}\) studied by Ivory \citet{Ivory1798}
+and of the same form as the Laplace coefficients
+\(b_s^{(m)}(\lambda)\) of celestial mechanics, here with \(s=-\frac12\)
+(for the hypergeometric form see \citealp[App.~C, Eq.~(53a)]{Dehnen2025}); the Euler integral, gamma-ratio and
+polylogarithm facts used are standard \citep{DLMF}. What the section
+contributes to this paper is (i) explicit two-sided bounds for these
+coefficients at every index, (ii) two-sided finite-\(N\) enclosures of
+the midpoint error, (iii) a proof of the sharp leading laws that v1.3
+recorded only as a numerically supported conjecture, and (iv) a
+computable subdivision count for a prescribed accuracy. No claim is made
+that the coefficient bounds are new to the literature on Laplace
+coefficients.
 
 For a circle \(a=b=R\), the usual regular-polygon identity is
 \[
@@ -641,7 +658,204 @@ This yields the structural interpretation
 \text{shape-dependent exponential onset}.
 }
 \]
-No explicit finite-\(N\) onset threshold is claimed here.
+Explicit finite-\(N\) enclosures, valid uniformly in \(0<b<a\), are
+given in Section~\ref{sec:enclosures}.
+
+\section{Explicit finite-\texorpdfstring{\(N\)}{N} error enclosures (new in v1.4)}
+\label{sec:enclosures}
+
+Throughout this section \(0<b<a\). Set
+\[
+A=\frac{a+b}{2},
+\qquad
+\lambda=\frac{a-b}{a+b}\in(0,1),
+\qquad
+B_m=\frac{\Gamma(m-\frac12)}{2\sqrt\pi\,\Gamma(m+1)}
+=\frac{\binom{2m}{m}}{4^m(2m-1)}\quad(m\ge1).
+\]
+Since \(\tanh\rho_*=b/a\), one has \(e^{2\rho_*}=(a+b)/(a-b)\), so
+\[
+\lambda=e^{-2\rho_*},
+\qquad
+A\sqrt{1-\lambda^2}=\sqrt{ab}.
+\]
+
+\begin{lemma}[Modulus factorization of the speed]
+\label{lem:modulus}
+For real \(\theta\),
+\(
+v(\theta)=A\,\bigl|1-\lambda e^{2\ii\theta}\bigr|.
+\)
+\end{lemma}
+\begin{proof}
+\(A^2|1-\lambda e^{2\ii\theta}|^2=A^2(1+\lambda^2)-2A^2\lambda\cos2\theta
+=\tfrac12(a^2+b^2)-\tfrac12(a^2-b^2)\cos2\theta
+=a^2\sin^2\theta+b^2\cos^2\theta.\)
+\end{proof}
+
+\begin{proposition}[Fourier coefficients]
+\label{prop:laplace}
+With \(\widehat v_k\) as in Theorem~\ref{thm:midpoint},
+\(\widehat v_k=0\) for odd \(k\), \(\widehat v_0=P/(2\pi)\), and for
+\(m\ge1\)
+\begin{equation}\label{eq:laplace}
+\widehat v_{\pm2m}
+=-A\,B_m\,\lambda^m\,H_m,
+\qquad
+H_m={}_2F_1\!\left(-\tfrac12,\,m-\tfrac12;\,m+1;\,\lambda^2\right).
+\end{equation}
+Moreover
+\begin{equation}\label{eq:Hm-integral}
+H_m=\frac{\int_0^1 t^{m-3/2}(1-t)^{1/2}\sqrt{1-\lambda^2t}\,\dd t}
+{\int_0^1 t^{m-3/2}(1-t)^{1/2}\,\dd t},
+\end{equation}
+so \(H_m\) is the mean of \(\sqrt{1-\lambda^2T_m}\) for a
+\(\mathrm{Beta}(m-\frac12,\frac32)\) random variable \(T_m\).
+\end{proposition}
+\begin{proof}
+Write \(\beta_n=(-\frac12)_n/n!\), the coefficients of
+\((1-x)^{1/2}=\sum_{n\ge0}\beta_nx^n\), which converges absolutely for
+\(|x|\le1\). By Lemma~\ref{lem:modulus},
+\(v(\theta)=A(1-\lambda e^{2\ii\theta})^{1/2}(1-\lambda e^{-2\ii\theta})^{1/2}\)
+with principal branches, and multiplying the two absolutely convergent
+series gives
+\(\widehat v_{2m}=A\sum_{n\ge0}\beta_{n+m}\beta_n\lambda^{2n+m}\) and
+\(\widehat v_{2m+1}=0\). Since
+\(\beta_{n+m}/\beta_m=(m-\frac12)_n/(m+1)_n\), the sum equals
+\(A\beta_m\lambda^m H_m\), and \(\beta_m=-B_m\) for \(m\ge1\) because
+\(\Gamma(-\frac12)=-2\sqrt\pi\). The integral \eqref{eq:Hm-integral} is
+Euler's representation \citep[15.6.1]{DLMF}, valid since
+\(m+1>m-\frac12>0\). Symmetry \(\widehat v_{-k}=\widehat v_k\) holds
+because \(v\) is real and even.
+\end{proof}
+
+\begin{lemma}[Two-sided coefficient bounds]
+\label{lem:jensen}
+For every \(m\ge1\),
+\begin{equation}\label{eq:jensen}
+\sqrt{1-\lambda^2}\;\le\;H_m\;\le\;
+\sqrt{1-\lambda^2+\frac{3\lambda^2}{2(m+1)}}.
+\end{equation}
+Consequently \(L_m\le|\widehat v_{2m}|\le U_m\), where
+\[
+L_m=A B_m\lambda^m\sqrt{1-\lambda^2},
+\qquad
+U_m=A B_m\lambda^m\sqrt{1-\lambda^2+\frac{3\lambda^2}{2(m+1)}}.
+\]
+Moreover \(|\widehat v_{2m}|\) is decreasing in \(m\), and
+\(B_{jm}\le j^{-3/2}B_m\) for all integers \(j,m\ge1\).
+\end{lemma}
+\begin{proof}
+The lower bound holds because \(0\le T_m\le1\). The upper bound is
+Jensen's inequality for the concave square root, with
+\(\mathbb E T_m=(m-\frac12)/(m+1)\). For monotonicity, the density
+ratio of \(T_{m+1}\) to \(T_m\) is proportional to \(t\), so \(T_{m+1}\)
+dominates \(T_m\) in likelihood ratio and hence stochastically; therefore
+\(H_{m+1}\le H_m\). Together with \(\lambda<1\) and
+\(B_{m+1}/B_m=(m-\frac12)/(m+1)<1\), this shows that \(|\widehat v_{2m}|\)
+decreases. Finally,
+\((m-\frac12)^2(m+1)=m^3-\frac34m+\frac14\le m^3\) for \(m\ge1\), so
+\(B_{m+1}/B_m\le(m/(m+1))^{3/2}\); telescoping from \(m\) to \(jm\) gives
+\(B_{jm}\le j^{-3/2}B_m\).
+\end{proof}
+
+\begin{theorem}[Two-sided finite-\(N\) enclosures]
+\label{thm:enclosure}
+Let \(0<b<a\), \(N\ge2\), \(m=N/\gcd(N,2)\) and \(q=\lambda^m\). Then:
+\begin{enumerate}
+\item[(a)] if \(N\) is odd, \(M_N<P\) and
+\begin{equation}\label{eq:enc-odd}
+4\pi L_m\;\le\;P-M_N\;\le\;4\pi U_m\,\frac{\operatorname{Li}_{3/2}(q)}{q}
+\;\le\;4\pi\,\zeta(\tfrac32)\,U_m;
+\end{equation}
+\item[(b)] if \(N\) is even, \(M_N>P\) and
+\begin{equation}\label{eq:enc-even}
+4\pi\max\{0,\,L_m-U_{2m}\}\;\le\;M_N-P\;\le\;4\pi U_m.
+\end{equation}
+\end{enumerate}
+Here \(\operatorname{Li}_{3/2}(q)=\sum_{j\ge1}j^{-3/2}q^j\) and
+\(\zeta(\frac32)=2.6123\ldots\). The bounds hold for every \(N\ge2\) and
+every \(0<b<a\); no restriction to an asymptotic regime is required.
+\end{theorem}
+\begin{proof}
+By the aliasing identity in the proof of Theorem~\ref{thm:midpoint}
+and \(\widehat v_{-k}=\widehat v_k\),
+\[
+M_N-P=4\pi\sum_{k\ge1}(-1)^k\widehat v_{kN},
+\]
+and only even \(kN\) contribute (Proposition~\ref{prop:parity}). If \(N\) is odd, \(k=2j\)
+and \(M_N-P=4\pi\sum_{j\ge1}\widehat v_{2jm}\), a sum of negative terms.
+The first term gives the lower bound for \(P-M_N\); by
+Lemma~\ref{lem:jensen}, \(|\widehat v_{2jm}|\le j^{-3/2}q^{\,j-1}U_m\),
+and summing gives the upper bound. If \(N\) is even,
+\[
+M_N-P=4\pi\sum_{j\ge1}(-1)^{j+1}|\widehat v_{2jm}|
+\]
+is an alternating series with decreasing terms, so \(M_N>P\) and
+\[
+|\widehat v_{2m}|-|\widehat v_{4m}|\le\frac{M_N-P}{4\pi}\le|\widehat v_{2m}|.
+\]
+Lemma~\ref{lem:jensen} and the positivity of \(M_N-P\) finish the proof.
+\end{proof}
+
+\begin{theorem}[Sharp midpoint asymptotic; conjecture of v1.3 resolved]
+\label{thm:sharp}
+For each fixed \(0<b<a\), as \(N\to\infty\),
+\begin{equation}\label{eq:sharp-general}
+|M_N-P|\sim 2\sqrt{\pi ab}\;m^{-3/2}\lambda^m,
+\qquad m=\frac{N}{\gcd(N,2)}.
+\end{equation}
+Equivalently, with \(C(a,b)=4\sqrt{2\pi ab}\),
+\begin{align}
+ M_N-P &\sim C(a,b)N^{-3/2}e^{-\rho_*N}, &&N\ \text{even},\label{eq:sharp-even}\\
+ M_N-P &\sim -C(a,b)(2N)^{-3/2}e^{-2\rho_*N},&&N\ \text{odd}.\label{eq:sharp-odd}
+\end{align}
+\end{theorem}
+\begin{proof}
+By \eqref{eq:jensen},
+\(1\le U_m/L_m\le\bigl(1+\frac{3\lambda^2}{2(m+1)(1-\lambda^2)}\bigr)^{1/2}\to1\).
+For odd \(N\), \(\operatorname{Li}_{3/2}(q)/q=1+O(q)\) with \(q=\lambda^m\to0\);
+for even \(N\), \(U_{2m}/L_m=O(\lambda^m)\to0\). Hence both enclosures in
+Theorem~\ref{thm:enclosure} give \(|M_N-P|\sim4\pi L_m\). The gamma-ratio
+asymptotic \citep[5.11.12]{DLMF} gives \(B_m\sim(2\sqrt\pi)^{-1}m^{-3/2}\),
+and \(A\sqrt{1-\lambda^2}=\sqrt{ab}\), so
+\(4\pi L_m\sim2\sqrt{\pi ab}\,m^{-3/2}\lambda^m\). Substituting \(m=N/2\),
+\(\lambda^{N/2}=e^{-\rho_*N}\) for even \(N\), and \(m=N\),
+\(\lambda^N=e^{-2\rho_*N}\) for odd \(N\), gives
+\eqref{eq:sharp-even}--\eqref{eq:sharp-odd}, with signs from
+Theorem~\ref{thm:enclosure}.
+\end{proof}
+
+\begin{remark}[Near-degenerate ellipses]
+The ratio \(U_m/L_m\) is at most
+\(\bigl(1+3(a-b)^2/(8ab(m+1))\bigr)^{1/2}\), so the coefficient bounds are
+tight once \(m\,b/a\) is large. The tail factor
+\(\operatorname{Li}_{3/2}(q)/q\) stays below \(\zeta(\frac32)\) as
+\(q\to1^-\), whereas the cruder geometric factor \(1/(1-q)\) diverges.
+Theorem~\ref{thm:enclosure} is a fixed-\(N\), fixed-shape statement and
+holds for all \(0<b<a\); Theorem~\ref{thm:sharp} is a fixed-shape
+asymptotic and makes no uniformity claim as \(b/a\to0\).
+\end{remark}
+
+\begin{corollary}[Certified odd subdivision count]
+\label{cor:design}
+Let \(\varepsilon>0\). Because \(L_m\) and
+\(U_m\operatorname{Li}_{3/2}(\lambda^m)/\lambda^m\) decrease in \(m\),
+the smallest odd \(N\ge3\) with
+\(4\pi U_N\operatorname{Li}_{3/2}(\lambda^N)/\lambda^N\le\varepsilon P\)
+is a sufficient count \(N_{\rm safe}\) for
+\(|\widetilde P_N-P|/P\le\varepsilon\), and every odd \(N\) with
+\(4\pi L_N>\varepsilon P\) fails. The minimal sufficient odd count therefore
+lies between the smallest odd \(N\) with \(4\pi L_N\le\varepsilon P\) and
+\(N_{\rm safe}\). Replacing \(P\) by its lower bound \(4a\) in the sufficient
+condition gives a count that does not require \(P\).
+\end{corollary}
+
+\begin{remark}
+Corollary~\ref{cor:design} is a statement in exact arithmetic. Numerical
+evaluation of these inequalities in floating-point arithmetic does not,
+by itself, certify rounding errors or the computed integer threshold.
+\end{remark}
 
 \section{Classical Richardson cancellation as a corollary}
 
@@ -789,34 +1003,28 @@ questions remain.
 
 First, one may ask which other parametrized closed curves admit an
 exact decomposition of chord lengths into a universal mesh factor and
-a sampled local speed or related geometric density.  Second, the
-boundary singularities at \(|\operatorname{Im}z|=\rho_*\) have a
-square-root character; a sharper singularity analysis may yield a
-more precise asymptotic form than the deliberately conservative
-\(O(e^{-\rho N})\) estimate for \(\rho<\rho_*\).  Third, the behavior of
-the approximation in simultaneous limits \(N\to\infty\) and \(b/a\to0\)
-is not covered by the fixed-shape theorem proved here.
+a sampled local speed or related geometric density.  Second (resolved
+in v1.4), the sharp form of the midpoint remainder at the square-root
+boundary singularities is now Theorem~\ref{thm:sharp}.  Third, the
+behavior of the approximation in simultaneous limits \(N\to\infty\) and
+\(b/a\to0\) is not covered by the fixed-shape asymptotic; the
+finite-\(N\) enclosures of Theorem~\ref{thm:enclosure} hold for every
+shape, but a uniform asymptotic description is not claimed.
 
 No claim is made here concerning arbitrary spherical domains, modular
 transformations, or a general equivalence between geometric scale
 cancellation and other acceleration mechanisms.
 
-\subsection{Numerical evidence for a sharper midpoint asymptotic}
+\subsection{The sharp midpoint asymptotic: from conjecture (v1.3) to theorem (v1.4)}
 \label{sec:sharp-conjecture}
 
-For fixed $0<b<a$, write $\rho_*=\operatorname{artanh}(b/a)$ and
-$C(a,b)=4\sqrt{2\pi ab}$.  The nearest zeros of the squared speed are
-simple and give square-root branch points for $v$.  A Darboux-type
-analysis therefore suggests the \emph{conjectural} leading laws
-\begin{align}
- M_N-P &\sim C(a,b)N^{-3/2}e^{-\rho_*N}, &&N\ \text{even},\label{eq:sharp-even}\\
- M_N-P &\sim -C(a,b)(2N)^{-3/2}e^{-2\rho_*N},&&N\ \text{odd}.\label{eq:sharp-odd}
-\end{align}
-The parity change is consistent with the exact aliasing identity and
-vanishing of the odd Fourier modes: for odd $N$, the first nonzero alias
-occurs at frequency $2N$ with a positive midpoint phase, whereas for
-even $N$ it occurs at frequency $N$ with a negative midpoint phase.
-These expressions are \emph{not} asserted as proved asymptotics here.
+Revision v1.3 stated the leading laws
+\eqref{eq:sharp-even}--\eqref{eq:sharp-odd}, with
+$C(a,b)=4\sqrt{2\pi ab}$, as conjectures suggested by a Darboux-type
+argument and supported by the numerical diagnostic retained below. They
+are now proved as Theorem~\ref{thm:sharp}, including the constant, the
+exponential rates and the parity-dependent signs. The table is kept as a
+record of the original numerical evidence.
 
 \begin{table}[ht]\centering\small
 \caption{AI-assisted 120-decimal-digit diagnostic for the conjectured
@@ -831,9 +1039,59 @@ $0.2$ & 4.88 & 4.70 & 4.59 & 4.54 & 4.484\\\bottomrule
 \end{table}
 A separate AI-assisted calculation reported odd-$N$ scaled values near
 $-7.25,-7.17,-7.13$ at $N=21,41,81$ with $b/a=0.5$, compared with
-$-C(1,0.5)=-7.090\ldots$.  Establishing these estimates with a
-rigorous branch-point contour analysis, including remainder control,
-remains open.
+$-C(1,0.5)=-7.090\ldots$, consistent with Theorem~\ref{thm:sharp}.
+
+\subsection{Validation of the finite-\texorpdfstring{\(N\)}{N} enclosures}
+\label{sec:e6}
+
+The odd-\(N\) enclosure \eqref{eq:enc-odd} and Corollary~\ref{cor:design}
+were tested for
+\[
+b/a\in\{1,\,0.9,\,0.5,\,0.1,\,10^{-2},\,10^{-3},\,10^{-4},\,10^{-6}\},
+\qquad
+\varepsilon\in\{10^{-8},\,10^{-12},\,10^{-16},\,10^{-20},\,10^{-30}\},
+\]
+with
+\(a=1\) and reference \(P=4E(1-b^2)\). The midpoint error was evaluated
+by the signed alias series with coefficients \eqref{eq:laplace} and, where
+\(N\le3001\), also by direct summation of Euclidean chord lengths; all
+cells were run at 80 and repeated at 120 significant digits except
+\(b/a=10^{-6}\), which was evaluated by direct midpoint summation (up to
+\(1.8\times10^7\) terms) at 45 digits, with two cells repeated using
+Euclidean chord lengths. All 35 noncircular parameter cells satisfied
+\eqref{eq:enc-odd}; the five circular cells (\(b/a=1\), outside the
+hypotheses of Theorem~\ref{thm:enclosure}) confirmed exactness of
+\(\widetilde P_N\) to working precision. Table~\ref{tab:e6} shows representative cells.
+
+\begin{table}[ht]\centering\small
+\caption{Certified odd subdivision count $N_{\rm safe}$
+(Corollary~\ref{cor:design}, with the true $P$), numerically determined
+minimal odd count $N_{\min}$, and ratio of the upper bound in
+\eqref{eq:enc-odd} to the observed error, at $N=N_{\rm safe}$.}
+\label{tab:e6}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{$\varepsilon=10^{-12}$} & \multicolumn{3}{c}{$\varepsilon=10^{-30}$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+$b/a$ & $N_{\rm safe}$ & $N_{\min}$ & ratio & $N_{\rm safe}$ & $N_{\min}$ & ratio\\\midrule
+$0.5$    & 21     & 21     & 1.000005 & 57      & 57      & 1.000001\\
+$0.1$    & 99     & 99     & 1.000069 & 297     & 297     & 1.000008\\
+$10^{-2}$ & 765   & 765    & 1.000169 & 2741    & 2741    & 1.000014\\
+$10^{-3}$ & 5575  & 5575   & 1.000318 & 25157   & 25157   & 1.000018\\
+$10^{-4}$ & 36075 & 36073  & 1.000707 & 229231  & 229231  & 1.000021\\
+$10^{-6}$ & 563307 & ---   & 1.0251   & 18480367 & ---    & 1.0000\\\bottomrule
+\end{tabular}
+\end{table}
+
+Over the 35 cells with \(b/a\ge10^{-4}\), \(N_{\rm safe}=N_{\min}\) in 31
+cases, or 26 of the 30 noncircular cases; in the other four the excess was 2, 2, 2 and 48 (the last at
+\(b/a=10^{-4}\), \(\varepsilon=10^{-8}\), an excess of 0.86\%). For
+\(b/a=10^{-6}\), \(N_{\min}\) was not computed; the necessary count of
+Corollary~\ref{cor:design} brackets it within 0.03\% at
+\(\varepsilon=10^{-30}\) but only within a factor of about 5.5 at
+\(\varepsilon=10^{-8}\), where the coefficient bounds are not yet tight
+(\(m\,b/a\approx0.01\)). Even-\(N\) enclosures \eqref{eq:enc-even} were
+spot-checked at five \((b/a,N)\) pairs. All computations used
+arbitrary-precision floating point (mpmath), not interval arithmetic.
 
 \section{Reproducibility appendix}
 
@@ -884,11 +1142,27 @@ Anthropic's Claude also supplied an independent AI-assisted critique,
 including the numerical values in Table~\ref{tab:sharp-evidence} and
 the earlier parity check (Table~\ref{tab:sinc-parity}); those displayed
 values are attributed to that AI-assisted calculation and not represented
-as a fresh independent author-side run.  All mathematical claims,
+as a fresh independent author-side run.  For revision v1.4, the
+finite-\(N\) analysis of Section~\ref{sec:enclosures} was developed in
+AI-assisted sessions with ChatGPT and Claude, each checking the other's
+derivations; the validation in Section~\ref{sec:e6} was run by ChatGPT
+and independently re-run and extended by Claude.  All mathematical claims,
 derivations, computations, references, and final wording remain the
 author's responsibility.  No AI system is listed as an author.
 
 \begin{thebibliography}{99}
+
+\bibitem[Dehnen(2025)]{Dehnen2025}
+Dehnen, W. (2025)
+The gravitational potential of spiral perturbations I. The 2D
+(razor-thin) case.
+\emph{Astron. Astrophys.}, \textbf{702}, A192.
+arXiv:2507.16615.
+
+\bibitem[{DLMF}(2026)]{DLMF}
+Olver, F.~W.~J. et al. (eds.)
+\emph{NIST Digital Library of Mathematical Functions}, online release accessed November 2026.
+\url{https://dlmf.nist.gov}.
 
 \bibitem[Donaldson and Elliott(1972)]{DonaldsonElliott1972}
 Donaldson, J.~D. \& Elliott, D. (1972)

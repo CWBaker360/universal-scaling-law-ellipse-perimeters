@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.4 — 2026-11-25
+
+- New Section 8: explicit two-sided finite-N enclosures of the midpoint error
+  (Fourier coefficients in Laplace-coefficient form, Euler-integral/Jensen
+  coefficient bounds, polylogarithmic alias tail), valid for every N >= 2 and
+  0 < b < a.
+- Theorem 8.5 proves the sharp midpoint asymptotic conjectured in v1.3
+  (constant 4*sqrt(2*pi*a*b), exponential rates and parity-dependent signs).
+- Corollary 8.7: computable sufficient and necessary odd subdivision counts.
+- Section 11.2 and `scripts/e6/`, `output/e6/`: E6 numerical validation.
+- Updated abstract, claim boundary, open questions, AI disclosure and references.
+- All v1.3 results are unchanged.
+
 ## v1.3 — 2026-10-24
 
 - Replaced reviewed manuscript TeX and compiled PDF.

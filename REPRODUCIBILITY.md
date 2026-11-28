@@ -34,6 +34,19 @@ output/ellipse_scaling_verification.csv
 output/ellipse_scaling_summary.txt
 ```
 
+## Run the v1.4 enclosure validation (E6)
+
+```bash
+python -m pip install mpmath
+python scripts/e6/e6.py 80 120
+python scripts/e6/thin_ellipse_check.py
+python scripts/e6/chord_check.py
+python scripts/e6/even_n_check.py
+```
+
+See `scripts/e6/README.md` for run times and options. The results are
+floating-point (mpmath), not interval-certified.
+
 ## Rebuild the paper
 
 From the repository root:

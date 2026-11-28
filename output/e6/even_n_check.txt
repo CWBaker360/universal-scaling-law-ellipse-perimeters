@@ -1,0 +1,5 @@
+r=0.5 N=60: M-P=7.52607e-17 lower=7.50344e-17 upper=7.52609e-17 ok=True
+r=0.1 N=200: M-P=2.20103e-12 lower=2.16881e-12 upper=2.20118e-12 ok=True
+r=0.01 N=600: M-P=1.79003e-7 lower=1.6913e-7 upper=1.7932e-7 ok=True
+r=0.001 N=600: M-P=1.50827e-5 lower=8.92637e-6 upper=1.77557e-5 ok=True
+r=0.0001 N=2000: M-P=1.59135e-6 lower=4.67693e-7 upper=2.00009e-6 ok=True

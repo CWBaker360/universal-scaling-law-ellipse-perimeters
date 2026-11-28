@@ -1,0 +1,2 @@
+N=10811: chord-based sinc error = 6.8948351e-9
+N=563307: chord-based sinc error = 9.7549437e-13

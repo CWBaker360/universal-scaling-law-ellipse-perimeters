@@ -1,0 +1,5 @@
+r=1e-6 d=8: N_safe=10811 N_necessary=1983 direct_err=6.89484e-9 bound=9.99707e-9 ratio=1.4499 pass=True
+r=1e-6 d=12: N_safe=563307 N_necessary=483947 direct_err=9.75494e-13 bound=9.99994e-13 ratio=1.0251 pass=True
+r=1e-6 d=16: N_safe=3607395 N_necessary=3586829 direct_err=9.99292e-17 bound=9.99998e-17 ratio=1.0007 pass=True
+r=1e-6 d=20: N_safe=7637165 N_necessary=7626253 direct_err=9.99819e-21 bound=9.99996e-21 ratio=1.0002 pass=True
+r=1e-6 d=30: N_safe=18480367 N_necessary=18475539 direct_err=9.99964e-31 bound=9.99996e-31 ratio=1.0 pass=True

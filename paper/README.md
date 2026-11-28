@@ -7,4 +7,4 @@ universal_scaling_law_ellipse_perimeters.tex
 universal_scaling_law_ellipse_perimeters.pdf
 ```
 
-The six-page PDF was compiled directly from the included LaTeX source.
+The 15-page PDF was compiled directly from the included LaTeX source.
